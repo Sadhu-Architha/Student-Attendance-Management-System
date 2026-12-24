@@ -1,0 +1,34 @@
+
+# Java compiled files
+*.class
+
+# Generated WAR files
+*.war
+
+# Build output
+build/
+
+# Compiled application classes
+web/WEB-INF/classes/
+
+# Generated application libraries copied during build
+web/WEB-INF/lib/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+# Tomcat already provides this library
+/lib/servlet-api.jar
