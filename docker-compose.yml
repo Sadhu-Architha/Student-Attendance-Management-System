@@ -1,0 +1,60 @@
+
+services:
+  attendance-mysql:
+    image: mysql:8.4
+    container_name: attendance-mysql
+    restart: unless-stopped
+
+    ports:
+      - "3307:3306"
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Missing MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: student_attendance
+      MYSQL_USER: attendance_user
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Missing DB_PASSWORD}
+
+    volumes:
+      - attendance-mysql-data-recovered:/var/lib/mysql
+
+    networks:
+      - attendance-network
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  attendance-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: student-attendance-app:1.0
+    container_name: attendance-app
+    restart: unless-stopped
+
+    ports:
+      - "8081:8080"
+
+    environment:
+      DB_URL: ${DB_URL:?Missing DB_URL}
+      DB_USERNAME: ${DB_USERNAME:?Missing DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD:?Missing DB_PASSWORD}
+
+    depends_on:
+      attendance-mysql:
+        condition: service_healthy
+
+    networks:
+      - attendance-network
+
+volumes:
+  attendance-mysql-data-recovered:
+    name: attendance-mysql-data-recovered
+
+networks:
+  attendance-network:
+    external: true

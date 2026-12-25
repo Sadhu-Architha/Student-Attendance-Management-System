@@ -5,53 +5,173 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Add Student</title>
+    <title>Add Student - Student Attendance System</title>
 
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/assets/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            max-width: 90%;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 11px;
+            background-color: #6b7280;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background-color: #4b5563;
+        }
+
+        .error-message {
+            color: #b91c1c;
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
 
-<header class="header">
-    <h2>Add Student</h2>
+<div class="container">
 
-    <nav>
-        <a href="${pageContext.request.contextPath}/">Home</a>
-        <a href="${pageContext.request.contextPath}/students">Students</a>
-    </nav>
-</header>
+    <h2>Add New Student</h2>
 
-<main class="container">
+    <%
+        String duplicateError =
+            (String) request.getAttribute("duplicateError");
 
-    <div class="form-card">
+        if (duplicateError != null) {
+    %>
 
-        <h1>Register New Student</h1>
+        <div class="error-message">
+            <%= duplicateError %>
+        </div>
 
-        <form action="${pageContext.request.contextPath}/students"
-              method="post">
+    <%
+        }
+    %>
 
-            <input type="hidden" name="action" value="add">
+    <form action="${pageContext.request.contextPath}/students"
+          method="post">
 
-            <label>Student Name</label>
-            <input type="text" name="name" required>
+        <input type="hidden" name="action" value="add">
 
-            <label>Roll Number</label>
-            <input type="text" name="rollNumber" required>
+        <label for="name">Student Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter student name"
+            required
+        >
 
-            <label>Department</label>
-            <input type="text" name="department" required>
+        <label for="rollNumber">Roll Number</label>
+        <input
+            type="text"
+            id="rollNumber"
+            name="rollNumber"
+            placeholder="Enter roll number"
+            required
+        >
 
-            <label>Email</label>
-            <input type="email" name="email" required>
+        <label for="department">Department</label>
+        <input
+            type="text"
+            id="department"
+            name="department"
+            placeholder="Enter department"
+            required
+        >
 
-            <button type="submit" class="button">Add Student</button>
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter email address"
+            required
+        >
 
-        </form>
+        <button type="submit" class="submit-btn">
+            Add Student
+        </button>
 
-    </div>
+    </form>
 
-</main>
+    <a href="${pageContext.request.contextPath}/students"
+       class="back-btn">
+        Back to Students List
+    </a>
+
+</div>
 
 </body>
 </html>

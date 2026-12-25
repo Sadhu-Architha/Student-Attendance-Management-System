@@ -13,37 +13,36 @@ import java.util.List;
 public class StudentDAO {
 
     // Add a new student
-    public boolean addStudent(Student student) {
+// Add a new student
+public boolean addStudent(Student student) {
 
-        String sql = "INSERT INTO students " +
-            "(name, roll_number, department, email) " +
-            "VALUES (?, ?, ?, ?)";
+    String sql = "INSERT INTO students " +
+        "(name, roll_number, department, email) " +
+        "VALUES (?, ?, ?, ?)";
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                 connection.prepareStatement(sql)) {
+    try (Connection connection = DBConnection.getConnection();
+         PreparedStatement statement =
+             connection.prepareStatement(sql)) {
 
-            statement.setString(1, student.getName());
-            statement.setString(2, student.getRollNumber());
-            statement.setString(3, student.getDepartment());
-            statement.setString(4, student.getEmail());
+        statement.setString(1, student.getName());
+        statement.setString(2, student.getRollNumber());
+        statement.setString(3, student.getDepartment());
+        statement.setString(4, student.getEmail());
 
-            int rows = statement.executeUpdate();
+        int rows = statement.executeUpdate();
 
-            return rows > 0;
+        return rows > 0;
 
-        } catch (SQLException e) {
+    } catch (SQLException e) {
 
-            if ("23000".equals(e.getSQLState())) {
-                return false;
-            }
-
-            throw new RuntimeException(
-                "Unable to add student.", e
-            );
+        // MySQL error code 1062 means duplicate entry.
+        if (e.getErrorCode() == 1062) {
+            return false;
         }
-    }
 
+        throw new RuntimeException("Unable to add student.", e);
+    }
+}
     // Retrieve all students
     public List<Student> getAllStudents() {
 

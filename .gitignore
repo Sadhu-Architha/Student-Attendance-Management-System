@@ -32,3 +32,6 @@ Thumbs.db
 *.tmp
 # Tomcat already provides this library
 /lib/servlet-api.jar
+database/student_attendance_backup.sql
+# Database backups
+database/*_backup.sql

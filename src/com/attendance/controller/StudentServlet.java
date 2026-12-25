@@ -1,4 +1,3 @@
-
 package com.attendance.controller;
 
 import com.attendance.dao.StudentDAO;
@@ -95,15 +94,26 @@ public class StudentServlet extends HttpServlet {
             }
 
             Student student = new Student(
-                0, name.trim(), rollNumber.trim(),
-                department.trim(), email.trim()
+                0,
+                name.trim(),
+                rollNumber.trim(),
+                department.trim(),
+                email.trim()
             );
 
-            if (!studentDAO.addStudent(student)) {
-                response.sendError(
-                    HttpServletResponse.SC_CONFLICT,
-                    "A student with this roll number already exists."
+            boolean added = studentDAO.addStudent(student);
+
+            if (!added) {
+
+                request.setAttribute(
+                    "duplicateError",
+                    "A student with this roll number already exists. " +
+                    "Please enter a different roll number."
                 );
+
+                request.getRequestDispatcher("/addStudent.jsp")
+                        .forward(request, response);
+
                 return;
             }
 
@@ -120,10 +130,12 @@ public class StudentServlet extends HttpServlet {
             );
 
             if (!studentDAO.updateStudent(student)) {
+
                 response.sendError(
                     HttpServletResponse.SC_CONFLICT,
                     "Student not found or roll number already exists."
                 );
+
                 return;
             }
 
